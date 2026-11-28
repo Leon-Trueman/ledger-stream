@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="A telemetry feed of simulated double-entry ledger entries: seeded, deterministic and always balanced. All data is generated." />
+    <title>Ledger Stream · Simulated data</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0d10'/%3E%3Cpath d='M2 11 6 7l3 3 5-6' fill='none' stroke='%2310b981' stroke-width='2'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stream">Skip to stream</a>
+    <header class="topbar">
+      <div class="brand-row">
+        <p class="brand">Ledger Stream</p>
+        <p class="sim-badge" id="sim-badge"><span aria-hidden="true" class="dot"></span>Simulated data</p>
+      </div>
+      <p class="mono muted">Double-entry · seeded · deterministic</p>
+    </header>
+
+    <main class="app">
+      <section class="panel controls" aria-labelledby="controls-title">
+        <h2 id="controls-title" class="panel-title">Controls</h2>
+        <div class="row">
+          <button type="button" id="play" class="btn primary grow"></button>
+          <button type="button" id="step" class="btn grow">Step</button>
+        </div>
+        <p id="motion-note" class="hint" hidden>Paused because your system prefers reduced motion. Press Play to start.</p>
+        <div class="row wrap">
+          <label class="field grow">
+            <span>Speed</span>
+            <select id="speed">
+              <option value="1">0.5× · 1 entry/s</option>
+              <option value="2" selected>1× · 2 entries/s</option>
+              <option value="4">2× · 4 entries/s</option>
+              <option value="8">4× · 8 entries/s</option>
+            </select>
+          </label>
+          <label class="field grow">
+            <span>Account filter</span>
+            <select id="filter"><option value="">All accounts</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field grow">
+            <span>Seed</span>
+            <input id="seed" type="number" min="1" max="99999" step="1" value="2026" inputmode="numeric" />
+          </label>
+          <button type="button" id="random-seed" class="btn">New seed</button>
+        </div>
+        <p class="hint">Same seed = same entries, at any speed.</p>
+      </section>
+
+      <section class="panel totals" aria-labelledby="totals-title">
+        <div class="panel-head">
+          <h2 id="totals-title" class="panel-title">Trial balance</h2>
+          <p id="balanced" class="status"></p>
+        </div>
+        <dl class="kv">
+          <div><dt>Entries</dt><dd id="t-count">0</dd></div>
+          <div><dt>Total debit</dt><dd id="t-debit">0.00</dd></div>
+          <div><dt>Total credit</dt><dd id="t-credit">0.00</dd></div>
+          <div><dt>Difference</dt><dd id="t-diff">0.00</dd></div>
+        </dl>
+        <p class="equation mono">
+          <span>Assets + Expenses <b id="eq-left">0.00</b></span>
+          <span aria-hidden="true">=</span>
+          <span>Liabilities + Equity + Revenue <b id="eq-right">0.00</b></span>
+        </p>
+      </section>
+
+      <section class="panel stream-panel" aria-labelledby="stream-title">
+        <div class="panel-head">
+          <h2 id="stream-title" class="panel-title">Entry stream</h2>
+          <p class="mono muted"><span id="stream-state"></span> · newest first</p>
+        </div>
+        <div class="stream-cols mono muted" aria-hidden="true">
+          <span>Account</span><span class="wide">Debit</span><span class="wide">Credit</span><span class="narrow">Amount</span>
+        </div>
+        <div id="stream" class="stream" tabindex="0" aria-label="Entry stream, simulated data, newest first">
+          <ol id="entries" class="entries"></ol>
+          <p id="empty" class="hint empty" hidden>No recent entries for this account yet.</p>
+        </div>
+      </section>
+
+      <section class="panel balances" aria-labelledby="balances-title">
+        <h2 id="balances-title" class="panel-title">Account balances</h2>
+        <table class="bal">
+          <caption class="sr-only">Balance per account in its normal direction (simulated units), with the trend of the last 60 entries</caption>
+          <thead>
+            <tr><th scope="col">Account</th><th scope="col" class="num">Balance</th><th scope="col" class="trend-col">Trend</th></tr>
+          </thead>
+          <tbody id="bal-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer hint">
+      Every entry is generated in the browser by a seeded random generator. Accounts are generic chart-of-accounts names;
+      there are no real banks, merchants, people or currencies. Amounts are simulated units.
+    </footer>
+
+    <p id="summary" class="sr-only" aria-live="polite"></p>
+  </body>
+</html>
