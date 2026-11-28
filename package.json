@@ -1,0 +1,21 @@
+{
+  "name": "ledger-stream",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telemetry feed of simulated double-entry ledger entries. Seeded, deterministic, always balanced. Vite + vanilla JS.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/check-ledger.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0"
+  }
+}
